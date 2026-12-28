@@ -30,3 +30,18 @@ Use `wt new chore/my-change origin/dev` in `<repo>/.worktrees/`; without wt, use
 separate clone and topic branch from origin/dev. Describe acceptance criteria,
 routing cases, pin provenance and actual test evidence in the issue/PR.
 Publishing credentials are maintainer-only; production runs separately on main.
+
+## Staging candidate
+
+The read-only release-candidate workflow verifies the exact commit on a push
+or manual run on `dev`. It uploads `candidate-<sha>-<run_id>-<run_attempt>`
+for 14 days. The SHA-256 in `candidate.json` covers the sibling
+`candidate.tar.gz`. Only `dist/` is public. Keep `functions/` beside it
+so the Pages preview middleware stays in place. The archive includes the
+middleware imports, Wrangler configuration and pinned bureaucracy demo.
+
+After verification, run `bash scripts/package-candidate.sh <new-directory>`
+with the Actions repository, ref, SHA, run ID and attempt variables to test
+packaging on Linux with GNU tar and jq. Local samples have no release authority.
+The staging label is a requested gate. Verify the trusted run and digest
+independently before staging. This workflow never deploys or approves releases.
